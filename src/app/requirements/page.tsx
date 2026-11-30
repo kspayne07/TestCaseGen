@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { Plus, Sparkles } from "lucide-react";
 
 import RequirementsList from "./RequirementsList";
 
@@ -15,13 +15,21 @@ export default function Page() {
                         <p className="max-w-2xl text-lg text-muted">
                             Create, edit and manage all of your requirements.
                         </p>
-                        <Link
-                            href="/requirements/create"
-                            className="inline-flex items-center gap-2 button-primary rounded-md px-4 py-2"
-                        >
-                            <Plus size={18} />
-                            New Requirement
-                        </Link>
+                        <div className="flex items-center gap-3">
+                            <button
+                                className="inline-flex items-center gap-2 button-stone rounded-md border border-stone-300 px-4 py-2 transition-colors"
+                            >
+                                <Sparkles size={18} />
+                                Generate Test Case
+                            </button>
+                            <Link
+                                href="/requirements/create"
+                                className="inline-flex items-center gap-2 button-primary rounded-md px-4 py-2"
+                            >
+                                <Plus size={18} />
+                                New Requirement
+                            </Link>
+                        </div>
                     </div>
                 </div>
             </section>

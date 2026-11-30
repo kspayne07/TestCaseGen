@@ -47,11 +47,19 @@ export default function TestStepForm({
                 instruction: instruction.trim(),
                 expectedResult: expectedResult.trim() || null,
             });
+
+            resetForm();
         } catch {
             setError("Failed to save Test Step. Please try again.");
         } finally {
             setIsSaving(false);
         }
+    }
+
+    function resetForm() {
+        setInstruction("");
+        setExpectedResult("");
+        setError(null);
     }
 
     return (
@@ -100,7 +108,10 @@ export default function TestStepForm({
             <div className="flex justify-end gap-2">
                 <button
                     type="button"
-                    onClick={onClose}
+                    onClick={() => {
+                        resetForm();
+                        onClose();
+                    }}
                     disabled={isSaving}
                     className="button-secondary rounded-lg px-4 py-2"
                 >
