@@ -8,34 +8,16 @@ import { Pencil } from "lucide-react";
 
 import Link from "next/link";
 
-export default function RequirementsList() {
-    const [requirements, setRequirements] = useState<Requirement[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+import { useRouter } from "next/navigation";
+
+type RequirementsListProps = {
+    requirements: Requirement[];
+};
+
+export default function RequirementsList({ requirements }: RequirementsListProps) {
     const [deletingId, setDeletingId] = useState<number | null>(null);
 
-    useEffect(() => {
-        async function fetchRequirements() {
-            try {
-                const response = await fetch("/api/requirements");
-
-                if (!response.ok) {
-                    throw new Error("Failed to fetch requirements.");
-                }
-
-                const data = await response.json();
-
-                setRequirements(data);
-            } catch {
-                setError("Unable to load requirements. Please try again.");
-            }
-            finally {
-                setIsLoading(false);
-            }
-        }
-
-        fetchRequirements();
-    }, []);
+    const router = useRouter();
 
     async function handleDeleteClick(req: Requirement) {
         const confirmed = window.confirm(
@@ -58,28 +40,14 @@ export default function RequirementsList() {
                 throw new Error("Failed to delete requirement.");
             }
 
-            // Update requirements state
-            setRequirements((currentRequirements) =>
-                currentRequirements.filter(
-                    (requirement) => requirement.id !== req.id
-                )
-            );
+            router.refresh();
+
         } catch {
             alert("Unable to delete requirement. Please try again.");
         } finally {
             // enables the delete button
             setDeletingId(null);
         }
-    }
-
-    // Still waiting to fetch data
-    if (isLoading) {
-        return <p className="text-muted">Loading requirements...</p>;
-    }
-
-    // Error if fetch has an error
-    if (error) {
-        return <p className="text-red-600 dark:text-red-400">{error}</p>;
     }
 
     // Fetch resulted in no requirements

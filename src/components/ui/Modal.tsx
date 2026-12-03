@@ -38,8 +38,10 @@ export default function Modal({ isOpen, onClose, headerText, children }: ModalPr
             }}
             className="m-auto w-full max-w-lg rounded-xl border border-stone-200 bg-white p-6 text-stone-900 shadow-xl backdrop:bg-black/50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
         >
-            <div className="flex items-center justify-between">
-                <h2 id="modal-title">{headerText}</h2>
+            <div className="border-b border-stone-200 dark:border-stone-700 pb-4 flex items-center justify-between">
+                <h2 id="modal-title" className="text-lg font-semibold">
+                    {headerText}
+                </h2>
                 <button onClick={onClose} aria-label="Close modal">
                     <X />
                 </button>

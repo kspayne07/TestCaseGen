@@ -1,9 +1,13 @@
 import Link from "next/link";
-import { Plus, Sparkles } from "lucide-react";
+import { Plus } from "lucide-react";
 
 import RequirementsList from "./RequirementsList";
+import GenerateTestCaseButton from "@/components/ai/GenerateTestCaseButton";
+import { prisma } from "@/lib/prisma";
 
-export default function Page() {
+export default async function Page() {
+    const requirements = await prisma.requirement.findMany()
+
     return(
         <div>
             <section>
@@ -16,12 +20,7 @@ export default function Page() {
                             Create, edit and manage all of your requirements.
                         </p>
                         <div className="flex items-center gap-3">
-                            <button
-                                className="inline-flex items-center gap-2 button-stone rounded-md border border-stone-300 px-4 py-2 transition-colors"
-                            >
-                                <Sparkles size={18} />
-                                Generate Test Case
-                            </button>
+                            <GenerateTestCaseButton requirements={requirements} />
                             <Link
                                 href="/requirements/create"
                                 className="inline-flex items-center gap-2 button-primary rounded-md px-4 py-2"
@@ -35,7 +34,9 @@ export default function Page() {
             </section>
 
             <section>
-                <RequirementsList />
+                <RequirementsList 
+                    requirements={requirements}
+                />
             </section>
         </div>
     );
