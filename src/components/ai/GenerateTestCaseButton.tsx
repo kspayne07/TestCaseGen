@@ -6,6 +6,7 @@ import type { Requirement } from "@/app/requirements/types/requirement";
 import { Sparkles } from "lucide-react";
 
 import GenerateTestCaseModal from "@/components/ai/GenerateTestCaseModal";
+import type { GeneratedTestCase } from "@/lib/ai/schemas";
 
 type GenerateTestCaseButtonProps = {
     requirements: Requirement[];
@@ -13,6 +14,9 @@ type GenerateTestCaseButtonProps = {
 
 export default function GenerateTestCaseButton({ requirements }: GenerateTestCaseButtonProps) {
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isGenerating, setIsGenerating] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const [generatedTestCase, setGeneratedTestCase] = useState<GeneratedTestCase | null>(null);
 
     function handleAdd() {
         setIsModalOpen(true);
@@ -20,13 +24,40 @@ export default function GenerateTestCaseButton({ requirements }: GenerateTestCas
         
     function handleClose() {
         setIsModalOpen(false);
+        setError(null);
     }
 
-    async function handleGenerate(requirementId: string) {
+    async function handleGenerate(requirementId: number) {
+        setGeneratedTestCase(null);
+        setIsGenerating(true);
+        setError(null);
+
         try {
-            // call the API to generate the test case
-        } catch {
-            // setError("Failed to generate Test Case. Please try again.");
+            const response = await fetch("/api/ai/generate", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ requirementId }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Failed to generate test case.");
+            }
+
+            console.log("Generated Test Case:", data);
+            setGeneratedTestCase(data);
+            
+        } catch (error) {
+            setError(
+                error instanceof Error
+                    ? error.message
+                    : "Something went wrong."
+            );
+        } finally {
+            setIsGenerating(false);
         }
     }
 
@@ -45,6 +76,8 @@ export default function GenerateTestCaseButton({ requirements }: GenerateTestCas
                 onClose={handleClose}
                 requirements={requirements}
                 onGenerate={handleGenerate}
+                isGenerating={isGenerating}
+                error={error}
             />
         </div>
     );

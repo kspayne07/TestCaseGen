@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 import Modal from "@/components/ui/Modal";
 import type { Requirement } from "@/app/requirements/types/requirement";
@@ -10,14 +10,13 @@ type TestStepModalProps = {
     isOpen: boolean;
     onClose: () => void;
     requirements: Requirement[];
-    onGenerate: (requirementId: string) => Promise<void>;
+    onGenerate: (requirementId: number) => Promise<void>;
+    isGenerating: boolean;
+    error: string | null;
 };
 
-export default function GenerateTestCaseModal({ isOpen,  onClose, requirements, onGenerate }: TestStepModalProps) {
+export default function GenerateTestCaseModal({ isOpen,  onClose, requirements, onGenerate, isGenerating, error }: TestStepModalProps) {
     const [selectedRequirementId, setSelectedRequirementId] = useState("");
-
-    const [isGenerating, setIsGenerating] = useState(false);
-    const [error, setError] = useState<string | null>(null);
 
     const selectedRequirement = requirements.find(
         (requirement) => requirement.id === Number(selectedRequirementId)
@@ -26,16 +25,7 @@ export default function GenerateTestCaseModal({ isOpen,  onClose, requirements, 
     async function handleGenerate(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
 
-        setIsGenerating(true);
-        setError(null);
-
-        try {
-            await onGenerate(selectedRequirementId);
-        } catch {
-            setError("Failed to generate Test Case. Please try again.");
-        } finally {
-            setIsGenerating(false);
-        }
+        await onGenerate(Number(selectedRequirementId));
     }
 
     function handleClose() {
@@ -53,7 +43,7 @@ export default function GenerateTestCaseModal({ isOpen,  onClose, requirements, 
             onClose={handleClose}
             headerText="Generate Test Case"
         >
-            <div className="flex flex-col gap-4 pt-4">
+            <form onSubmit={handleGenerate} className="flex flex-col gap-4 pt-4">
                 <p className="max-w-2xl text-sm text-muted">
                     Select a requirement to generate a test case from. 
                     You can review and edit the generated test case before saving it.
@@ -67,6 +57,7 @@ export default function GenerateTestCaseModal({ isOpen,  onClose, requirements, 
 
                     <select
                         id="requirement"
+                        required
                         value={selectedRequirementId}
                         onChange={(e) => setSelectedRequirementId(e.target.value)}
                         className="w-full rounded-md border border-stone-300 bg-white px-3 py-2 dark:border-stone-700 dark:bg-stone-900"
@@ -101,27 +92,35 @@ export default function GenerateTestCaseModal({ isOpen,  onClose, requirements, 
                     </div>
                 )}
 
+                {/* Error Message */}
+                {error && (
+                    <p className="text-sm text-red-600">
+                        {error}
+                    </p>
+                )}
+
                 {/* Button Section */}
                 <div className="flex justify-end gap-2">
                     <button
                         type="button"
-                        onClick={onClose}
+                        onClick={handleClose}
                         className="button-secondary rounded-lg px-4 py-2"
                     >
                         Cancel
                     </button>
 
                     <button
-                        type="button"
-                        onClick={() => selectedRequirement && onGenerate(selectedRequirementId)}
+                        type="submit"
                         disabled={!selectedRequirement || isGenerating}
-                        className="inline-flex items-center gap-2 button-primary rounded-lg px-4 py-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex items-center gap-2 button-primary rounded-lg px-4 py-2
+                            disabled:cursor-not-allowed disabled:opacity-50
+                            enabled:hover:bg-stone-700"
                     >
                         <Sparkles size={18} />
-                        Generate
+                        {isGenerating ? "Generating..." : "Generate"}
                     </button>
                 </div>
-            </div>
+            </form>
         </Modal>
     );
 }

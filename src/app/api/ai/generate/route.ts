@@ -10,6 +10,7 @@ const responseJSONSchema = z.toJSONSchema(generatedTestCaseSchema);
 
 export async function POST(request: NextRequest) {
     try {
+
         // Read the incoming request body
         const body = await request.json();
 
@@ -48,7 +49,20 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        const ai = new GoogleGenAI({ apiKey });
+        /* Create AI instance with retry options resilient to model unavailability */
+        const ai = new GoogleGenAI({
+            apiKey,
+            httpOptions: {
+                retryOptions: {
+                    attempts: 4,
+                    initialDelay: 1,
+                    maxDelay: 8,
+                    expBase: 2,
+                    jitter: 1,
+                    httpStatusCodes: [503],
+                },
+            },
+        });
 
         // Construct the prompt
         const prompt = `
