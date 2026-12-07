@@ -64,37 +64,39 @@ export default function TestStepForm({
 
     return (
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            {/* Instruction */}
-            <div className="flex flex-col gap-1">
-                <label htmlFor="instruction">
-                    Instruction
-                </label>
+            <div className="flex flex-col gap-3">
+                {/* Instruction */}
+                <div className="flex flex-col gap-1">
+                    <label htmlFor="instruction">
+                        Instruction
+                    </label>
 
-                <textarea
-                    id="instruction"
-                    value={instruction}
-                    onChange={(e) => setInstruction(e.target.value)}
-                    required
-                    rows={3}
-                    placeholder="Enter the test instruction..."
-                    className="w-full rounded-md border border-stone-300 bg-white px-3 py-2 dark:border-stone-700 dark:bg-stone-900"
-                />
-            </div>
+                    <textarea
+                        id="instruction"
+                        value={instruction}
+                        onChange={(e) => setInstruction(e.target.value)}
+                        required
+                        rows={3}
+                        placeholder="Enter the test instruction..."
+                        className="modal-text-area"
+                    />
+                </div>
 
-            {/* Expected Result */}
-            <div className="flex flex-col gap-1">
-                <label htmlFor="expectedResult">
-                    Expected Result
-                </label>
+                {/* Expected Result */}
+                <div className="flex flex-col gap-1">
+                    <label htmlFor="expectedResult">
+                        Expected Result
+                    </label>
 
-                <textarea
-                    id="expectedResult"
-                    value={expectedResult}
-                    onChange={(e) => setExpectedResult(e.target.value)}
-                    rows={3}
-                    placeholder="Enter the expected result..."
-                    className="w-full rounded-md border border-stone-300 bg-white px-3 py-2 dark:border-stone-700 dark:bg-stone-900"
-                />
+                    <textarea
+                        id="expectedResult"
+                        value={expectedResult}
+                        onChange={(e) => setExpectedResult(e.target.value)}
+                        rows={3}
+                        placeholder="Enter the expected result..."
+                        className="modal-text-area"
+                    />
+                </div>
             </div>
 
             {/* Error Message */}

@@ -6,7 +6,7 @@ import Modal from "@/components/ui/Modal";
 import type { Requirement } from "@/app/requirements/types/requirement";
 import { Sparkles } from "lucide-react";
 
-type TestStepModalProps = {
+type GenerateTestCaseModalProps = {
     isOpen: boolean;
     onClose: () => void;
     requirements: Requirement[];
@@ -15,7 +15,7 @@ type TestStepModalProps = {
     error: string | null;
 };
 
-export default function GenerateTestCaseModal({ isOpen,  onClose, requirements, onGenerate, isGenerating, error }: TestStepModalProps) {
+export default function GenerateTestCaseModal({ isOpen,  onClose, requirements, onGenerate, isGenerating, error }: GenerateTestCaseModalProps) {
     const [selectedRequirementId, setSelectedRequirementId] = useState("");
 
     const selectedRequirement = requirements.find(

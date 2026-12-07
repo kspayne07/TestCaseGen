@@ -9,7 +9,13 @@ const testCaseSchema = z.object({
     description: z.string().trim().min(1, "Description is required"),
     preconditions: z.string().optional(),
     passCriteria: z.string().optional(),
-    requirementIds: z.array(z.number().int().positive())
+    requirementIds: z.array(z.number().int().positive()),
+    steps: z.array(
+        z.object({
+            instruction: z.string().trim().min(1, "Instruction is required"),
+            expectedResult: z.string().trim().min(1, "Expected Result is required"),
+        })
+    )
 });
 
 // Create a new Test Case
@@ -84,7 +90,19 @@ export async function POST(request: Request) {
                         },
                     })),
                 },
+
+                steps: {
+                    create: testCaseData.steps.map((step, index) => ({
+                        stepNumber: index + 1,
+                        instruction: step.instruction,
+                        expectedResult: step.expectedResult,
+                    })),
+                },
             },
+            include: {
+                requirements: true,
+                steps: true,
+            }
         });
 
         return NextResponse.json(testCase, { status: 201});

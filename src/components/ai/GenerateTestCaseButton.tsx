@@ -3,10 +3,11 @@
 import { useState } from "react";
 
 import type { Requirement } from "@/app/requirements/types/requirement";
+import type { GeneratedTestCase } from "@/lib/ai/schemas";
 import { Sparkles } from "lucide-react";
 
 import GenerateTestCaseModal from "@/components/ai/GenerateTestCaseModal";
-import type { GeneratedTestCase } from "@/lib/ai/schemas";
+import ReviewTestCaseModal from "./ReviewTestCaseModal";
 
 type GenerateTestCaseButtonProps = {
     requirements: Requirement[];
@@ -16,7 +17,9 @@ export default function GenerateTestCaseButton({ requirements }: GenerateTestCas
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isGenerating, setIsGenerating] = useState(false);
     const [error, setError] = useState<string | null>(null);
+
     const [generatedTestCase, setGeneratedTestCase] = useState<GeneratedTestCase | null>(null);
+    const [isReviewing, setIsReviewing] = useState(false);
 
     function handleAdd() {
         setIsModalOpen(true);
@@ -27,6 +30,7 @@ export default function GenerateTestCaseButton({ requirements }: GenerateTestCas
         setError(null);
     }
 
+    /* Generates Test Case */
     async function handleGenerate(requirementId: number) {
         setGeneratedTestCase(null);
         setIsGenerating(true);
@@ -49,6 +53,7 @@ export default function GenerateTestCaseButton({ requirements }: GenerateTestCas
 
             console.log("Generated Test Case:", data);
             setGeneratedTestCase(data);
+            setIsReviewing(true);
             
         } catch (error) {
             setError(
@@ -61,6 +66,11 @@ export default function GenerateTestCaseButton({ requirements }: GenerateTestCas
         }
     }
 
+    /* Saves the reviewed test case */
+    async function handleSaveTestCase(data: GeneratedTestCase) {
+        // Send edited data to /api/test-cases
+    }
+
     return(
         <div>
             <button
@@ -71,14 +81,24 @@ export default function GenerateTestCaseButton({ requirements }: GenerateTestCas
                 Generate Test Case
             </button>
 
-            <GenerateTestCaseModal
-                isOpen={isModalOpen}
-                onClose={handleClose}
-                requirements={requirements}
-                onGenerate={handleGenerate}
-                isGenerating={isGenerating}
-                error={error}
-            />
+            {isReviewing && generatedTestCase ? (
+                <ReviewTestCaseModal
+                    isOpen={isModalOpen}
+                    onClose={handleClose}
+                    onSave={handleSaveTestCase}
+                    generatedTestCase={generatedTestCase}
+                    error={error}
+                />
+            ) : (
+                <GenerateTestCaseModal
+                    isOpen={isModalOpen}
+                    onClose={handleClose}
+                    requirements={requirements}
+                    onGenerate={handleGenerate}
+                    isGenerating={isGenerating}
+                    error={error}
+                />
+            )}
         </div>
     );
 }

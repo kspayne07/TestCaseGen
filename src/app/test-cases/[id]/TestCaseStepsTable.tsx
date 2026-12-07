@@ -34,7 +34,13 @@ export default function TestCaseStepsTable({ testCase, onEdit, onDelete
     }
 
     return(
-        <table className="border rounded w-full text-left text-sm">
+        <table className="w-full table-fixed border rounded text-left text-sm">
+            <colgroup>
+                <col className="w-[6%]" />
+                <col className="w-[27%]" />
+                <col className="w-[57%]" />
+                <col className="w-[10%]" />
+            </colgroup>
 
             {/* Table Header */}
             <thead className="bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300">
@@ -63,24 +69,26 @@ export default function TestCaseStepsTable({ testCase, onEdit, onDelete
                             {ts.expectedResult ?? "No expected result provided"}
                         </td>
 
+                        {/* Actions Column */}
                         <td className="px-4 py-4 text-stone-600 dark:text-stone-300 space-x-2">
+                            <div className="flex items-center gap-2 whitespace-nowrap">
+                                {/* Edit button*/}
+                                <button
+                                    className="shrink-0 p-1 border rounded-md text-muted hover-text-primary" 
+                                    onClick={() => onEdit(ts)}
+                                    aria-label={`Edit step ${ts.stepNumber}`}>
+                                        <Pencil size={18} />
+                                </button>
 
-                            {/* Edit button*/}
-                            <button
-                                className="shrink-0 p-1 border rounded-md text-muted hover-text-primary" 
-                                onClick={() => onEdit(ts)}
-                                aria-label={`Edit step ${ts.stepNumber}`}>
-                                    <Pencil size={18} />
-                            </button>
-
-                            {/* Delete button*/}
-                            <button 
-                                className="shrink-0 p-1 border rounded-md text-muted hover-text-danger disabled:cursor-not-allowed disabled:opacity-50" 
-                                aria-label={`Delete test step ${ts.stepNumber}`}
-                                disabled={deletingId === ts.id}
-                                onClick={() => handleDeleteClick(ts)}>
-                                    <Trash2 size={18} />
-                            </button>
+                                {/* Delete button*/}
+                                <button 
+                                    className="shrink-0 p-1 border rounded-md text-muted hover-text-danger disabled:cursor-not-allowed disabled:opacity-50" 
+                                    aria-label={`Delete test step ${ts.stepNumber}`}
+                                    disabled={deletingId === ts.id}
+                                    onClick={() => handleDeleteClick(ts)}>
+                                        <Trash2 size={18} />
+                                </button>
+                            </div>
                         </td>
 
                     </tr>
