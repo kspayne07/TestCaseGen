@@ -40,13 +40,24 @@ body {
     @apply text-red-600 dark:text-red-300;
 }
 
+/* Resuable primary text (hover) */
 .hover-text-primary {
     @apply hover:bg-blue-100 hover:text-blue-700 dark:hover:text-blue-300 dark:hover:bg-blue-900/40;
 }
 
+/* Resuable secondary text (hover) */
+/* .hover-text-secondary {
+    @apply hover:bg-stone-100 hover:text-stone-700 dark:hover:text-stone-300 dark:hover:bg-stone-900/40;
+} */
+
 /* Resuable deletion signalling text (hover) */
 .hover-text-danger {
     @apply hover:text-red-600 hover:dark:text-red-300;
+}
+
+/* Resuable completion signalling text (hover) */
+.hover-text-complete {
+    @apply hover:text-green-600 hover:dark:text-green-300;
 }
 
 /* Resuable primary button class */
@@ -72,4 +83,9 @@ body {
 /* Styles for modal text areas */
 .modal-text-area {
     @apply w-full rounded-md border border-stone-300 bg-white px-3 py-2 dark:border-stone-700 dark:bg-stone-800;
+}
+
+/* Styles for rounded section borders */
+.rounded-section-border {
+    @apply rounded-lg border border-stone-300 dark:border-stone-700;
 }

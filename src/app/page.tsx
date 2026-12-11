@@ -15,7 +15,7 @@ export default function HomePage() {
             </section>
 
             <section className="grid gap-6 md:grid-cols-2">
-                <div className="border border-stone-200 rounded-lg bg-white p-6 shadow-sm dark:border-stone-700 dark:bg-stone-900">
+                <div className="border border-stone-200 dark:border-stone-700 rounded-lg bg-white p-6 shadow-sm dark:bg-stone-900">
                     <h2 className="mb-2 text-xl font-semibold">
                         Requirements
                     </h2>

@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { useRouter } from "next/navigation";
+
 import type { Requirement } from "@/app/requirements/types/requirement";
 import type { GeneratedTestCase } from "@/lib/ai/schemas";
 import { Sparkles } from "lucide-react";
@@ -19,7 +21,11 @@ export default function GenerateTestCaseButton({ requirements }: GenerateTestCas
     const [error, setError] = useState<string | null>(null);
 
     const [generatedTestCase, setGeneratedTestCase] = useState<GeneratedTestCase | null>(null);
+    const [selectedRequirementId, setSelectedRequirementId] = useState<number | null>(null);
+    const [isSaving, setIsSaving] = useState(false);
     const [isReviewing, setIsReviewing] = useState(false);
+
+    const router = useRouter();
 
     function handleAdd() {
         setIsModalOpen(true);
@@ -27,12 +33,16 @@ export default function GenerateTestCaseButton({ requirements }: GenerateTestCas
         
     function handleClose() {
         setIsModalOpen(false);
+        setIsReviewing(false);
+        setGeneratedTestCase(null);
+        setSelectedRequirementId(null);
         setError(null);
     }
 
     /* Generates Test Case */
     async function handleGenerate(requirementId: number) {
         setGeneratedTestCase(null);
+        setSelectedRequirementId(requirementId);
         setIsGenerating(true);
         setError(null);
 
@@ -68,7 +78,51 @@ export default function GenerateTestCaseButton({ requirements }: GenerateTestCas
 
     /* Saves the reviewed test case */
     async function handleSaveTestCase(data: GeneratedTestCase) {
-        // Send edited data to /api/test-cases
+
+        // Check that slectedRequirementId is not null
+        if (selectedRequirementId === null) {
+            setError("selectedRequirementId is null. Cannot save test case.");
+            setIsSaving(false);
+            return;
+        }
+
+        setError(null);
+        setIsSaving(true);
+
+        try {
+            const response = await fetch("/api/test-cases", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    ...data,
+                    requirementIds: [selectedRequirementId],
+                }),
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Failed to save generated test case.");
+            }
+
+            setIsModalOpen(false);
+            setIsReviewing(false);
+            setGeneratedTestCase(null);
+            setSelectedRequirementId(null);
+
+            router.refresh();
+            
+        } catch (error) {
+            setError(
+                error instanceof Error
+                    ? error.message
+                    : "Something went wrong."
+            );
+        } finally {
+            setIsSaving(false);
+        }
     }
 
     return(

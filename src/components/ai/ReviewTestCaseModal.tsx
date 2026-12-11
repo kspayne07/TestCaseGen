@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import Modal from "@/components/ui/Modal";
+import GeneratedTestStepsEditor from "@/components/ai/GeneratedTestStepsEditor";
 
 import type { GeneratedTestCase } from "@/lib/ai/schemas";
 
@@ -22,6 +23,19 @@ export default function ReviewTestCaseModal({ isOpen,  onClose, onSave, generate
 
     const [isSubmitting, setIsSubmitting] = useState(false);
 
+    const [editingStepIndex, setEditingStepIndex] = useState<number | null>(null);
+    const [isAddingStep, setIsAddingStep] = useState(false);
+
+    /* Update state when generatedTestCase changes */
+    useEffect(() => {
+        if (!generatedTestCase) return;
+
+        setTitle(generatedTestCase.title);
+        setDescription(generatedTestCase.description);
+        setPreconditions(generatedTestCase.preconditions);
+        setPassCriteria(generatedTestCase.passCriteria);
+    }, [generatedTestCase]);
+
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
 
@@ -32,7 +46,7 @@ export default function ReviewTestCaseModal({ isOpen,  onClose, onSave, generate
             description,
             preconditions,
             passCriteria,
-            steps: [],
+            steps: generatedTestCase?.steps ?? [],
         };
         
         await onSave(updatedTestCase);
@@ -99,6 +113,23 @@ export default function ReviewTestCaseModal({ isOpen,  onClose, onSave, generate
                         rows={3}
                         className="modal-text-area"
                     />
+                </div>
+
+                {/* Steps */}
+                <div className="flex flex-col gap-4 rounded-section-border p-4">
+                    <label>Steps</label>
+                    {
+                        generatedTestCase?.steps.map((step, index) => (
+                            <GeneratedTestStepsEditor
+                                key={index}
+                                stepNumber={index + 1}
+                                instruction={step.instruction}
+                                expectedResult={step.expectedResult}
+                                onUpdate={() => {}}
+                                onDelete={() => {}}
+                            />
+                        ))
+                    }
                 </div>
 
                 {/* Error Section */}
