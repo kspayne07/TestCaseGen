@@ -3,9 +3,13 @@
 import { useState, useEffect } from "react";
 
 import Modal from "@/components/ui/Modal";
-import GeneratedTestStepsEditor from "@/components/ai/GeneratedTestStepsEditor";
+import GeneratedTestStepEditor from "@/components/ai/GeneratedTestStepEditor";
 
 import type { GeneratedTestCase } from "@/lib/ai/schemas";
+
+type EditableStep = GeneratedTestCase["steps"][number] & {
+    id: string;
+};
 
 type ReviewTestCaseModalProps = {
     isOpen: boolean;
@@ -21,9 +25,15 @@ export default function ReviewTestCaseModal({ isOpen,  onClose, onSave, generate
     const [preconditions, setPreconditions] = useState(generatedTestCase?.preconditions || "");
     const [passCriteria, setPassCriteria] = useState(generatedTestCase?.passCriteria || "");
 
-    const [isSubmitting, setIsSubmitting] = useState(false);
+    /* State for the current steps, initialized with unique IDs for each step */
+    const [currentSteps, setCurrentSteps] = useState<EditableStep[]>(() =>
+        (generatedTestCase?.steps ?? []).map(step => ({
+            ...step,
+            id: crypto.randomUUID(),
+        }))
+    );
 
-    const [editingStepIndex, setEditingStepIndex] = useState<number | null>(null);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [isAddingStep, setIsAddingStep] = useState(false);
 
     /* Update state when generatedTestCase changes */
@@ -46,12 +56,33 @@ export default function ReviewTestCaseModal({ isOpen,  onClose, onSave, generate
             description,
             preconditions,
             passCriteria,
-            steps: generatedTestCase?.steps ?? [],
+            steps: currentSteps.map(({ id, ...step }) => step),
         };
         
         await onSave(updatedTestCase);
 
         setIsSubmitting(false);
+    }
+
+    function handleUpdateStep(
+        id: string,
+        instruction: string,
+        expectedResult: string
+    ) {
+        setCurrentSteps(currentSteps => {
+            const updatedSteps = [...currentSteps];
+            const stepIndex = updatedSteps.findIndex(step => step.id === id);
+            if (stepIndex !== -1) {
+                updatedSteps[stepIndex] = { ...updatedSteps[stepIndex], instruction, expectedResult };
+            }
+            return updatedSteps;
+        });
+    }
+
+    function handleDeleteStep(id: string) {
+        setCurrentSteps(currentSteps =>
+            currentSteps.filter(step => step.id !== id)
+        );
     }
 
     return (
@@ -118,18 +149,18 @@ export default function ReviewTestCaseModal({ isOpen,  onClose, onSave, generate
                 {/* Steps */}
                 <div className="flex flex-col gap-4 rounded-section-border p-4">
                     <label>Steps</label>
-                    {
-                        generatedTestCase?.steps.map((step, index) => (
-                            <GeneratedTestStepsEditor
-                                key={index}
-                                stepNumber={index + 1}
-                                instruction={step.instruction}
-                                expectedResult={step.expectedResult}
-                                onUpdate={() => {}}
-                                onDelete={() => {}}
-                            />
-                        ))
-                    }
+                    {currentSteps.map((step, index) => (
+                        <GeneratedTestStepEditor
+                            key={step.id}
+                            stepNumber={index + 1}
+                            instruction={step.instruction}
+                            expectedResult={step.expectedResult}
+                            onUpdate={(instruction, expectedResult) =>
+                                handleUpdateStep(step.id, instruction, expectedResult)
+                            }
+                            onDelete={() => handleDeleteStep(step.id)}
+                        />
+                    ))}
                 </div>
 
                 {/* Error Section */}

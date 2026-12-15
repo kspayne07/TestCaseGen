@@ -21,6 +21,7 @@ export default function GeneratedTestStepEditor({
     const [isEditing, setIsEditing] = useState(false);
     const [editedInstruction, setEditedInstruction] = useState(instruction);
     const [editedExpectedResult, setEditedExpectedResult] = useState(expectedResult);
+    const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
 
     function handleSave() {
         onUpdate(editedInstruction, editedExpectedResult);
@@ -39,8 +40,10 @@ export default function GeneratedTestStepEditor({
                 <h3 className="font-medium">Step {stepNumber}</h3>
 
                 <div className="flex gap-2">
+                    {/* Editor Header / Buttons / Badges */}
                     {isEditing ? (
                         <>
+                            {/* Save and Cancel Edit buttons */}
                             <button
                                 type="button" 
                                 onClick={handleSave}
@@ -56,11 +59,38 @@ export default function GeneratedTestStepEditor({
                                 <X size={18} />
                             </button>
                         </>
-                    ) : (
+                
+                    ) : isConfirmingDelete ? (
                         <>
+                            {/* Delete Confirmation header */}
+                            <p className="text-sm text-muted self-center">
+                                Delete this step?
+                            </p>
                             <button
                                 type="button"
-                                onClick={() => setIsEditing(true)}
+                                onClick={() => setIsConfirmingDelete(false)}
+                                className="shrink-0 p-1 border rounded-lg text-muted hover-text-primary"
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={onDelete}
+                                className="shrink-0 p-1 border rounded-lg text-muted hover-text-danger"
+                            >
+                                Delete
+                            </button>
+                        </>
+                    ) : (
+                        <>
+                            {/* Edit and Delete Test Step buttons */}
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setIsEditing(true);
+                                    setIsConfirmingDelete(false);
+                                }}
                                 className="shrink-0 p-1 border rounded-lg text-muted hover-text-primary"
                                 aria-label={`Edit step ${stepNumber}`}
                             >
@@ -68,7 +98,10 @@ export default function GeneratedTestStepEditor({
                             </button>
                             <button
                                 type="button"
-                                onClick={onDelete}
+                                onClick={() => {
+                                    setIsConfirmingDelete(true);
+                                    setIsEditing(false);
+                                }}
                                 className="shrink-0 p-1 border rounded-lg text-muted hover-text-danger"
                                 aria-label={`Delete step ${stepNumber}`}
                             >
@@ -78,7 +111,8 @@ export default function GeneratedTestStepEditor({
                     )}
                 </div>
             </div>
-
+            
+            {/* Editor Body */}
             {isEditing ? (
                 <>  
                     {/* Editable view */}
@@ -106,6 +140,13 @@ export default function GeneratedTestStepEditor({
                             />
                         </div>
                     </div>
+                </>
+            ) : isConfirmingDelete ? (
+                <>
+                    {/* Delete Confirmation view */}
+                    <p className="text-sm text-muted">
+                        This action cannot be undone.
+                    </p>
                 </>
             ) : (
                 <>
