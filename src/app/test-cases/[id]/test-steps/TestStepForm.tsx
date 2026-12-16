@@ -123,7 +123,7 @@ export default function TestStepForm({
                 <button
                     type="submit"
                     disabled={isSaving || !instruction.trim()}
-                    className="button-primary rounded-lg px-4 py-2"
+                    className="button-primary rounded-lg"
                 >
                     {isSaving ? "Saving..." : "Save"}
                 </button>

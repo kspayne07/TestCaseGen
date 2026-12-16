@@ -17,7 +17,7 @@ export default function Page() {
                         </p>
                         <Link
                             href="/test-cases/create"
-                            className="inline-flex items-center gap-2 button-primary rounded-md px-4 py-2"
+                            className="inline-flex items-center gap-2 button-primary"
                         >
                             <Plus size={18} />
                             New Test Case

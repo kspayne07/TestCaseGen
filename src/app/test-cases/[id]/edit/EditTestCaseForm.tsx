@@ -215,7 +215,7 @@ export default function EditTestCaseForm({
 
                 <button
                     type="submit"
-                    className="button-primary rounded-md px-4 py-2"
+                    className="button-primary"
                     disabled={isSubmitting || isLoading || requirementsError !== null}
                 >
                     {isSubmitting ? "Updating..." : "Update Test Case"}

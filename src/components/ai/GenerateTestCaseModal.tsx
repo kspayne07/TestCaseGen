@@ -104,7 +104,7 @@ export default function GenerateTestCaseModal({ isOpen,  onClose, requirements, 
                     <button
                         type="button"
                         onClick={handleClose}
-                        className="button-secondary rounded-lg px-4 py-2"
+                        className="button-secondary rounded-lg"
                     >
                         Cancel
                     </button>
@@ -112,7 +112,7 @@ export default function GenerateTestCaseModal({ isOpen,  onClose, requirements, 
                     <button
                         type="submit"
                         disabled={!selectedRequirement || isGenerating}
-                        className="inline-flex items-center gap-2 button-primary rounded-lg px-4 py-2
+                        className="inline-flex items-center gap-2 button-primary rounded-lg
                             disabled:cursor-not-allowed disabled:opacity-50
                             enabled:hover:bg-stone-700"
                     >

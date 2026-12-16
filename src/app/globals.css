@@ -62,17 +62,17 @@ body {
 
 /* Resuable primary button class */
 .button-primary {
-    @apply bg-blue-600 font-medium text-white enabled:hover:bg-blue-700 dark:bg-blue-800 enabled:dark:hover:bg-blue-700;
+    @apply rounded-md px-4 py-2 bg-blue-600 font-medium text-white enabled:hover:bg-blue-700 dark:bg-blue-800 enabled:dark:hover:bg-blue-700;
 }
 
 /* Reusable secondary button class */
 .button-secondary {
-    @apply bg-stone-200 font-medium text-stone-700 enabled:hover:bg-stone-300 dark:bg-stone-700 dark:text-stone-200 enabled:dark:hover:bg-stone-600;
+    @apply rounded-md px-4 py-2 bg-stone-200 font-medium text-stone-700 enabled:hover:bg-stone-300 dark:bg-stone-700 dark:text-stone-200 enabled:dark:hover:bg-stone-600;
 }
 
 /* Resuable danger button class */
 .button-danger {
-    @apply bg-red-600 font-medium text-white enabled:hover:bg-red-700 dark:bg-red-700 enabled:dark:hover:bg-red-800;
+    @apply rounded-md px-4 py-2 bg-red-600 font-medium text-white enabled:hover:bg-red-700 dark:bg-red-700 enabled:dark:hover:bg-red-800;
 }
 
 /* Reusable stone button class (Also being used for Generate buttons) */

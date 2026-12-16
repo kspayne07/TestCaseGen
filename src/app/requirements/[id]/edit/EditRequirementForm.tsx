@@ -105,7 +105,7 @@ export default function EditRequirementForm({
 
                 <button
                     type="submit"
-                    className="button-primary rounded-md px-4 py-2"
+                    className="button-primary"
                     disabled={isSubmitting}
                 >
                     {isSubmitting ? "Submitting..." : "Update Requirement"}

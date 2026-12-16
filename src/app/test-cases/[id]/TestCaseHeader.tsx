@@ -58,7 +58,7 @@ export default function TestCaseHeader({ testCase
                     {/* Edit */}
                     <Link
                         href={`/test-cases/${testCase.id}/edit`}
-                        className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md button-primary px-4 py-2"
+                        className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap button-primary"
                     >
                         <Pencil size={16} />
                         Edit

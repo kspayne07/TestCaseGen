@@ -26,7 +26,7 @@ export default function HomePage() {
 
                     <Link
                         href="/requirements"
-                        className="inline-block rounded-md button-primary px-4 py-2"
+                        className="inline-block button-primary"
                     >
                         View Requirements
                     </Link>
